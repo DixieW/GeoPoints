@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GeoPoints.Api/GeoPoints.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GeoPoints.Tests/GeoPoints.Tests.csproj" />
+  </Folder>
+</Solution>
