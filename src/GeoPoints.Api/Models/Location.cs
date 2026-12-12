@@ -2,8 +2,8 @@ namespace GeoPoints.Api.Models;
 
 public record Location
 {
-    public int Id { get; set; }
-    public string Name { get; set; } = string.Empty;
-    public double Latitude { get; set; }
-    public double Longitude { get; set; }
+    public int Id { get; init; }
+    public string Name { get; init; } = string.Empty;
+    public double Latitude { get; init; }
+    public double Longitude { get; init; }
 }
