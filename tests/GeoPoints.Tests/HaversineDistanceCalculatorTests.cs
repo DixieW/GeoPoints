@@ -1,7 +1,6 @@
 using GeoPoints.Api.Models;
 using GeoPoints.Api.Services;
 
-// Static for now, will move behind an interface once the endpoints need DI
 public class HaversineDistanceCalculatorTests
 {
     private readonly HaversineDistanceCalculator _sut = new();
@@ -13,7 +12,7 @@ public class HaversineDistanceCalculatorTests
         var location2 = new Location { Latitude = 41.8919300, Longitude = 12.5113300 }; // Rome
 
         // Act
-        var distance = HaversineDistanceCalculator.CalculateDistance(location1, location2);
+        var distance = _sut.CalculateDistance(location1, location2);
 
         // Assert
         Assert.InRange(distance, 1315, 1316); // The distance should be approximately 1315 km
@@ -26,7 +25,7 @@ public class HaversineDistanceCalculatorTests
         var location = new Location { Latitude = 52.2296756, Longitude = 21.0122287 }; // Warsaw
 
         // Act
-        var distance = HaversineDistanceCalculator.CalculateDistance(location, location);
+        var distance = _sut.CalculateDistance(location, location);
 
         // Assert
         Assert.Equal(0, distance);
@@ -40,7 +39,7 @@ public class HaversineDistanceCalculatorTests
         var location2 = new Location { Latitude = 41.8919300, Longitude = 12.5113300 }; // Rome
 
         // Act
-        var distance = HaversineDistanceCalculator.CalculateDistance(location1, location2);
+        var distance = _sut.CalculateDistance(location1, location2);
 
         // Assert
         Assert.False(double.IsNaN(distance));

@@ -1,14 +1,13 @@
-using GeoPoints.Api.Models;
 namespace GeoPoints.Api.Services;
+using GeoPoints.Api.Models;
 
+// using the Haversine formula to calculate the distance between two points on the Earth given their latitude and longitude.
 
-// Static for now, will move behind an interface once the endpoints need DI
-
-public class HaversineDistanceCalculator
+public class HaversineDistanceCalculator : IDistanceCalculator
 {
     private const double EarthRadiusKm = 6371.0;
 
-    public static double CalculateDistance(Location location1, Location location2)
+    public double CalculateDistance(Location location1, Location location2)
     {
         var lat1Rad = DegreesToRadians(location1.Latitude);
         var lat2Rad = DegreesToRadians(location2.Latitude);
