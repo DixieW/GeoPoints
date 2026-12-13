@@ -1,5 +1,5 @@
-namespace GeoPoints.Api.Services;
 using GeoPoints.Api.Models;
+namespace GeoPoints.Api.Services;
 
 
 public interface IDistanceCalculator

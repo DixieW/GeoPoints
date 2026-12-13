@@ -1,5 +1,5 @@
-namespace GeoPoints.Api.Services;
 using GeoPoints.Api.Models;
+namespace GeoPoints.Api.Services;
 
 // using the Haversine formula to calculate the distance between two points on the Earth given their latitude and longitude.
 
