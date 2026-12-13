@@ -1,16 +1,15 @@
 using GeoPoints.Api.Models;
-using GeoPoints.Api.Services;
 using GeoPoints.Api.Repository;
 
 public class InMemoryLocationRepositoryTests
 {
     private readonly ILocationRepository _repository;
-    private readonly IDistanceCalculator _distanceCalculator;
+
 
     public InMemoryLocationRepositoryTests()
     {
         _repository = new InMemoryLocationRepository();
-        _distanceCalculator = new HaversineDistanceCalculator();
+        
     }
 
     [Fact]
@@ -32,7 +31,9 @@ public class InMemoryLocationRepositoryTests
         Assert.Equal(request.Name, addedLocation.Name);
         Assert.Equal(request.Latitude, addedLocation.Latitude);
         Assert.Equal(request.Longitude, addedLocation.Longitude);
+        Assert.Equal(1, addedLocation.Id); 
     }
+
     [Fact]
     public async Task ListLocationsAsync_ShouldReturnAllLocations()
     {
@@ -91,5 +92,73 @@ public class InMemoryLocationRepositoryTests
         Assert.Equal(addedLocation2.Id, retrievedLocation2?.Id); 
         Assert.Equal(addedLocation1.Name, retrievedLocation1?.Name);
         Assert.NotEqual(addedLocation1.Id, retrievedLocation2?.Id);
+    }
+
+    [Fact]
+    public async Task DeleteLocationAsync_ShouldRemoveLocation()
+    {
+        // Arrange
+        var request = new CreateLocationRequest
+        {
+            Name = "Test Location",
+            Latitude = 52.2296756,
+            Longitude = 21.0122287
+        };
+        var addedLocation = await _repository.AddLocationAsync(request);
+
+        // Act
+        var deleteResult = await _repository.DeleteLocationAsync(addedLocation.Id);
+        var retrievedLocation = await _repository.GetLocationAsync(addedLocation.Id);
+
+        // Assert
+        Assert.True(deleteResult);
+        Assert.Null(retrievedLocation);
+    }
+
+    [Fact]
+    public async Task AddAfterDelete_DoesNotReuseId()
+    {
+        // Arrange
+        var request = new CreateLocationRequest
+        {
+            Name = "Test Location",
+            Latitude = 52.2296756,
+            Longitude = 21.0122287
+        };
+        var newRequest = new CreateLocationRequest
+        {
+            Name = "New Test Location",
+            Latitude = 52.2296756,
+            Longitude = 21.0122287
+        };
+        var addedLocation = await _repository.AddLocationAsync(request);
+
+        // Act
+        var deleteResult = await _repository.DeleteLocationAsync(addedLocation.Id);
+        var newAddedLocation = await _repository.AddLocationAsync(newRequest);
+
+        // Assert
+        Assert.True(deleteResult);
+        Assert.Equal(addedLocation.Id + 1, newAddedLocation.Id);
+    }
+
+    [Fact]
+    public async Task GetUnknownLocationAsync_ShouldReturnNull()
+    {
+        // Act
+        var retrievedLocation = await _repository.GetLocationAsync(999); // Assuming 999 is an unknown ID
+
+        // Assert
+        Assert.Null(retrievedLocation);
+    }
+
+    [Fact]
+    public async Task DeleteUnknownLocationAsync_ShouldReturnFalse()
+    {
+        // Act
+        var deleteResult = await _repository.DeleteLocationAsync(999); // Assuming 999 is an unknown ID
+
+        // Assert
+        Assert.False(deleteResult);
     }
 }

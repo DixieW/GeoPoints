@@ -21,7 +21,6 @@ public class InMemoryLocationRepository : ILocationRepository
 
     public Task<Location> AddLocationAsync(CreateLocationRequest request)
     {
-        // Implementation for adding location from create request
         var location = new Location
         {
             Id = Interlocked.Increment(ref _nextId),
@@ -46,9 +45,9 @@ public class InMemoryLocationRepository : ILocationRepository
         return Task.FromResult<Location?>(location);
     }
     
-    public Task<bool> DeleteLocationAsync(Location location)
+    public Task<bool> DeleteLocationAsync(int id)
     {
-        var result = _locations.TryRemove(location.Id, out _);
+        var result = _locations.TryRemove(id, out _);
         return Task.FromResult(result);
     }
 }

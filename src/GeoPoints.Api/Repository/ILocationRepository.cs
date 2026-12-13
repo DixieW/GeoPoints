@@ -1,5 +1,4 @@
 using GeoPoints.Api.Models;
-using System.IO;
 namespace GeoPoints.Api.Repository;
 
 public interface ILocationRepository
@@ -8,5 +7,5 @@ public interface ILocationRepository
     Task<Location?> GetLocationAsync(int id);
     Task<Location> AddLocationAsync(CreateLocationRequest request);
     Task<Location?> UpdateLocationAsync(Location location);
-    Task<bool> DeleteLocationAsync(Location location);
+    Task<bool> DeleteLocationAsync(int id);
 }
