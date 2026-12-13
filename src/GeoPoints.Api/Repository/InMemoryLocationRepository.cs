@@ -6,6 +6,7 @@ namespace GeoPoints.Api.Repository;
 public class InMemoryLocationRepository : ILocationRepository
 {
     private readonly ConcurrentDictionary<int, Location> _locations = new ConcurrentDictionary<int, Location>();
+    private int _nextId;
 
     public Task<IEnumerable<Location>> ListLocationsAsync()
     {
@@ -18,25 +19,36 @@ public class InMemoryLocationRepository : ILocationRepository
         return Task.FromResult(location);
     }
 
-    public Task AddLocationAsync(Location location)
+    public Task<Location> AddLocationAsync(CreateLocationRequest request)
     {
+        // Implementation for adding location from create request
+        var location = new Location
+        {
+            Id = Interlocked.Increment(ref _nextId),
+            Name = request.Name,
+            Latitude = request.Latitude,
+            Longitude = request.Longitude
+        };
         _locations[location.Id] = location;
-        return Task.CompletedTask;
+        return Task.FromResult(location);
     }
 
-    public Task UpdateLocationAsync(Location location)
+    public Task<Location?> UpdateLocationAsync(Location location)
     {
         var existingLocation = _locations.GetValueOrDefault(location.Id);
         if (existingLocation != null)
         {
             _locations[location.Id] = location;
+        }else
+        {
+            return Task.FromResult<Location?>(null);
         }
-        return Task.CompletedTask;
+        return Task.FromResult<Location?>(location);
     }
-
-    public Task DeleteLocationAsync(Location location)
+    
+    public Task<bool> DeleteLocationAsync(Location location)
     {
-        _locations.TryRemove(location.Id, out _);
-        return Task.CompletedTask;
+        var result = _locations.TryRemove(location.Id, out _);
+        return Task.FromResult(result);
     }
 }
