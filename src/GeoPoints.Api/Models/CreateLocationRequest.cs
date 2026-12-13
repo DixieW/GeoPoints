@@ -22,12 +22,12 @@ public record CreateLocationRequest
             errors.Add("Name is required.");
         }
 
-        if (Latitude < -90 || Latitude > 90)
+        if (Latitude < -90 || Latitude > 90 || double.IsInfinity(Latitude) || double.IsNaN(Latitude))
         {
             errors.Add("Latitude must be between -90 and 90.");
         }
 
-        if (Longitude < -180 || Longitude > 180)
+        if (Longitude < -180 || Longitude > 180 || double.IsInfinity(Longitude) || double.IsNaN(Longitude))
         {
             errors.Add("Longitude must be between -180 and 180.");
         }
