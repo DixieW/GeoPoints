@@ -45,5 +45,12 @@ app.MapPost("/locations", async (CreateLocationRequest request, ILocationReposit
     return Results.Created($"/locations/{location.Id}", location);
 });
 
+// Delete requests
+app.MapDelete("/locations/{id}", async (int id, ILocationRepository repository) =>
+{
+    var deleted = await repository.DeleteLocationAsync(id);
+    return deleted ? Results.NoContent() : Results.NotFound();
+});
+
 app.Run();
 
