@@ -23,5 +23,11 @@ app.MapGet("/locations", async (ILocationRepository repository) =>
     return Results.Ok(locations);
 });
 
+app.MapGet("/locations/{id}", async (int id, ILocationRepository repository) =>
+{
+    var location = await repository.GetLocationAsync(id);
+    return location is not null ? Results.Ok(location) : Results.NotFound();
+});
+
 app.Run();
 
