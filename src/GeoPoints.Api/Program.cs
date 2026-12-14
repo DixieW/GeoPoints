@@ -32,6 +32,41 @@ app.MapGet("/locations/{id}", async (int id, ILocationRepository repository) =>
     return location is not null ? Results.Ok(location) : Results.NotFound();
 });
 
+app.MapGet(
+    "/locations/closest", 
+    async (double latitude, 
+    double longitude, 
+    ILocationRepository repository, 
+    IDistanceCalculator distanceCalculator
+    ) =>
+{
+    var locations = await repository.ListLocationsAsync();
+    var center = new Location { Latitude = latitude, Longitude = longitude };
+    var closestLocation = locations
+        .OrderBy(location => distanceCalculator.CalculateDistance(center, location))
+        .FirstOrDefault();
+
+    return closestLocation is not null ? Results.Ok(closestLocation) : Results.NotFound();
+});
+
+app.MapGet("/locations/nearby", async (
+    double latitude, 
+    double longitude, 
+    double radiusKm, 
+    ILocationRepository repository, 
+    IDistanceCalculator distanceCalculator
+    ) =>
+{
+    var locations = await repository.ListLocationsAsync();
+    var center = new Location { Latitude = latitude, Longitude = longitude };
+    var nearbyLocations = locations
+        .Where(location => distanceCalculator.CalculateDistance(center, location) <= radiusKm)
+        .ToList();
+
+    return Results.Ok(nearbyLocations);
+});
+
+
 // Post requests
 app.MapPost("/locations", async (CreateLocationRequest request, ILocationRepository repository) =>
 {
