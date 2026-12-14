@@ -17,7 +17,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
+app.MapGet("/locations", async (ILocationRepository repository) =>
+{
+    var locations = await repository.ListLocationsAsync();
+    return Results.Ok(locations);
+});
 
 app.Run();
 
