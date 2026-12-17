@@ -21,6 +21,10 @@ public record CreateLocationRequest
         {
             errors.Add("Name is required.");
         }
+        else if (Name.Length > 50)
+        {
+            errors.Add("Name must be 50 characters or less.");
+        }
 
         if (Latitude < -90 || Latitude > 90 || double.IsInfinity(Latitude) || double.IsNaN(Latitude))
         {
