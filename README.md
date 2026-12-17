@@ -51,7 +51,7 @@ docker build -t geopoints .
 docker run --rm -p 8080:8080 geopoints
 ```
 
-Or pull the published image from GitHub Container Registry:
+Or pull the published image from GitHub Container Registry. The CI pipeline builds and pushes it automatically after the tests pass on every push to `main` (Continuous Deployment), tagged `latest` and with the commit SHA:
 
 ```bash
 docker run --rm -p 8080:8080 ghcr.io/dixiew/geopoints:latest
@@ -102,6 +102,5 @@ The tests run on every push with GitHub Actions.
 
 ## Next steps
 
-- PostgreSQL + PostGIS instead of in-memory storage
-- Let GitHub Actions build and push the Docker image on every push (Continuous Deployment)
+- PostgreSQL + PostGIS instead of in-memory storage (in progress: Entity Framework Core and the DbContext are in place)
 - Return the distance with each result in `nearby`, this lets me order the results by query request.
