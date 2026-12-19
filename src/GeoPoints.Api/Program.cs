@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IDistanceCalculator, HaversineDistanceCalculator>();
-builder.Services.AddSingleton<ILocationRepository, InMemoryLocationRepository>();
+builder.Services.AddScoped<ILocationRepository, EfLocationRepository>();
 builder.Services.AddDbContext<GeoPointsDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("GeoPoints")));
 var app = builder.Build();
