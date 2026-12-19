@@ -1,6 +1,8 @@
 using GeoPoints.Api.Services;
 using GeoPoints.Api.Repository;
 using GeoPoints.Api.Models;
+using Microsoft.EntityFrameworkCore;
+using GeoPoints.Api.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IDistanceCalculator, HaversineDistanceCalculator>();
 builder.Services.AddSingleton<ILocationRepository, InMemoryLocationRepository>();
+builder.Services.AddDbContext<GeoPointsDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("GeoPoints")));
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -65,7 +69,6 @@ app.MapGet("/locations/nearby", async (
 
     return Results.Ok(nearbyLocations);
 });
-
 
 // Post requests
 app.MapPost("/locations", async (CreateLocationRequest request, ILocationRepository repository) =>
